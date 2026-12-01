@@ -7,6 +7,7 @@
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
+  "display_override": ["window-controls-overlay"],
   "background_color": "#eef2fa",
   "theme_color": "#eef2fa",
   "icons": [

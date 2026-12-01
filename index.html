@@ -30,6 +30,19 @@ dialog{color:var(--text);background:var(--panel);border:1px solid var(--line);bo
 .action-button{display:inline-flex;align-items:center;justify-content:center;gap:.45rem}
 .button-icon{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 body{height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+@media(display-mode:window-controls-overlay){
+  body{padding-top:max(env(safe-area-inset-top, 0px), calc(env(titlebar-area-y, 0px) + env(titlebar-area-height, 0px)))}
+  body::before{
+    content:"";
+    position:fixed;
+    left:env(titlebar-area-x, 0px);
+    top:env(titlebar-area-y, 0px);
+    width:env(titlebar-area-width, 0px);
+    height:env(titlebar-area-height, 0px);
+    app-region:drag;
+    -webkit-app-region:drag;
+  }
+}
 header{min-height:54px}
 main{display:flex;flex:1 0 auto;flex-direction:column;padding:0 0 8px}
 .panel{display:flex;flex:1;flex-direction:column;container-type:inline-size;padding:clamp(10px,1.4vw,24px)}
@@ -371,7 +384,7 @@ let installPrompt;
 
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js").catch(error => console.error("Falha ao preparar o uso offline.", error));
-  installHelp.hidden = matchMedia("(display-mode: fullscreen), (display-mode: standalone)").matches || navigator.standalone === true;
+  installHelp.hidden = matchMedia("(display-mode: fullscreen), (display-mode: standalone), (display-mode: window-controls-overlay)").matches || navigator.standalone === true;
 }
 window.addEventListener("beforeinstallprompt", event => {
   event.preventDefault();
