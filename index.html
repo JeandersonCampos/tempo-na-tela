@@ -12,6 +12,10 @@
 <style>
 :root{color-scheme:light;--bg:#eef2fa;--panel:#fff;--text:#17243f;--muted:#56637e;--line:#dbe2ef;--accent:#2154cb;--soft:#e7eeff;--tile:#162746;--tile-bottom:#1c3155;--digits:#fff;--shadow:#243b621c}
 :root[data-theme=dark]{color-scheme:dark;--bg:#101625;--panel:#1a2336;--text:#edf2ff;--muted:#abb9d2;--line:#35435e;--accent:#a9c2ff;--soft:#283963;--tile:#293d66;--tile-bottom:#304775;--shadow:#0004}
+:root[data-theme=forest]{color-scheme:dark;--bg:#101f19;--panel:#192d24;--text:#effaf3;--muted:#b0c9ba;--line:#3d594b;--accent:#a5efbd;--soft:#274638;--tile:#285443;--tile-bottom:#32664f;--digits:#f4fff7;--shadow:#0004}
+:root[data-theme=plum]{color-scheme:dark;--bg:#20182d;--panel:#2c223b;--text:#f8efff;--muted:#cbbbdc;--line:#564469;--accent:#e0bbff;--soft:#48335e;--tile:#493365;--tile-bottom:#5a4079;--digits:#fff6ff;--shadow:#0004}
+:root[data-theme=sand]{color-scheme:light;--bg:#f8efdd;--panel:#fff9ee;--text:#392a20;--muted:#675244;--line:#e1d0ba;--accent:#793d18;--soft:#f3dec4;--tile:#724329;--tile-bottom:#865437;--digits:#fff8eb;--shadow:#51361c20}
+:root[data-theme=ocean]{color-scheme:dark;--bg:#0b202b;--panel:#132f3e;--text:#effaff;--muted:#adc9d5;--line:#355868;--accent:#8de4f7;--soft:#1d4354;--tile:#224d63;--tile-bottom:#2b5c73;--digits:#f4fdff;--shadow:#0004}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:1rem system-ui,sans-serif}button,input{font:inherit}button{cursor:pointer;color:inherit}button:disabled{opacity:.48;cursor:default}button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}[hidden]{display:none!important}
 .shell{width:calc(100% - 1rem);margin:0 auto}header{min-height:90px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.05em;font-size:1.35rem}.mark{display:block;width:38px;height:38px;flex:none;object-fit:contain}.btn{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 16px;font-weight:650;min-height:44px}.btn:hover:not(:disabled){background:var(--soft)}main{padding:18px 0 38px}.panel{background:var(--panel);border:1px solid var(--line);box-shadow:0 14px 45px var(--shadow);border-radius:26px;padding:clamp(16px,5vw,42px)}nav{display:flex;width:max-content;max-width:100%;margin:0 auto 34px;background:var(--bg);padding:4px;border-radius:14px;gap:4px}nav button{background:transparent;border:0;border-radius:10px;padding:10px clamp(9px,3vw,22px);font-weight:700;min-height:44px}nav [aria-pressed=true]{background:var(--soft);color:var(--accent)}
 .clock{display:flex;justify-content:center;align-items:flex-start;gap:clamp(3px,1.4vw,12px)}.unit{text-align:center;min-width:0}.tile{width:clamp(48px,14vw,128px);height:clamp(65px,16.5vw,138px);background:linear-gradient(var(--tile) 50%,var(--tile-bottom) 50%);border-radius:clamp(8px,2vw,18px);position:relative;display:grid;place-items:center;color:var(--digits);font-size:clamp(31px,9vw,79px);font-weight:800;letter-spacing:-.06em;font-variant-numeric:tabular-nums;perspective:380px}.tile::after{content:"";position:absolute;inset:50% 0 auto;height:2px;background:#0005;pointer-events:none}.flap{position:absolute;inset:0;display:grid;place-items:center;background:inherit;border-radius:inherit;clip-path:inset(0 0 50% 0);animation:flip .29s ease-in forwards}@keyframes flip{to{transform:rotateX(-92deg);opacity:.3}}.sep{font-size:clamp(17px,4vw,35px);line-height:clamp(65px,16.5vw,138px);color:var(--muted)}.label{margin-top:10px;display:block;color:var(--muted);font-size:clamp(.72rem,2.5vw,.9rem)}.duration{width:min(100%,34rem);margin:12px auto 0}.duration-fields{display:flex;gap:10px;width:min(100%,310px);margin-inline:auto}.duration label{flex:1;min-width:0;text-align:center;color:var(--muted);font-size:.875rem}.duration input{width:100%;border:1px solid var(--line);border-radius:10px;padding:8px 4px;text-align:center;background:var(--bg);color:var(--text);margin-top:5px}
@@ -307,7 +311,7 @@ body.paired-display main{padding-top:8px}
 </div>
 <section class="settings-group" aria-labelledby="settings-display">
   <h3 id="settings-display">Exibição</h3>
-  <label><svg class="button-icon" aria-hidden="true" focusable="false"><use href="#icon-palette"/></svg><span>Tema</span><select id="theme"><option value="light">Claro</option><option value="dark">Escuro</option></select></label>
+  <label><svg class="button-icon" aria-hidden="true" focusable="false"><use href="#icon-palette"/></svg><span>Tema</span><select id="theme"><option value="light">Claro</option><option value="dark">Escuro</option><option value="forest">Floresta</option><option value="plum">Ametista</option><option value="sand">Areia</option><option value="ocean">Oceano</option></select></label>
   <label><svg class="button-icon" aria-hidden="true" focusable="false"><use href="#icon-precision"/></svg><span>Centésimos no cronômetro</span><input id="centiseconds" type="checkbox" role="switch"></label>
   <button class="btn action-button" id="settings-fullscreen" type="button" aria-pressed="false">
     <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg>
@@ -416,15 +420,19 @@ function readPreference(key) {
 function savePreference(key, value) {
   try { localStorage.setItem("compasso." + key, value); } catch {}
 }
-theme.value = readPreference("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+const savedTheme = readPreference("theme");
+theme.value = Array.from(theme.options).some(option => option.value === savedTheme)
+  ? savedTheme
+  : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 centiseconds.checked = readPreference("centiseconds") === "true";
 sound.checked = readPreference("sound") === "true";
 vibration.checked = readPreference("vibration") === "true";
 applyTheme();
 byId("support").hidden = typeof navigator.vibrate === "function";
 function applyTheme() {
-  document.documentElement.dataset.theme = theme.value;
-  document.querySelector('meta[name="theme-color"]').content = theme.value === "dark" ? "#101625" : "#eef2fa";
+  const root = document.documentElement;
+  root.dataset.theme = theme.value;
+  document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue("--bg").trim();
 }
 
 const fullscreenButton = byId("settings-fullscreen");
