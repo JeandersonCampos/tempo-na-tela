@@ -165,7 +165,16 @@ body:has(:is(#panel,#remote-controller).done.expiry-dim)::after{opacity:.08}
 }
 :is(#panel,#remote-controller).done.expiry-dim{--expiry-edge-opacity:.08;--expiry-background:#351a22}
 @media(prefers-reduced-motion:reduce){.flap{display:none}}
-#pair-open{font-size:.8rem;min-height:36px;padding:5px 9px}
+#pair-open{font-size:.8rem;min-height:36px;padding:5px 9px;margin-inline-start:auto}
+#current-time{flex:none;color:var(--text);font-size:clamp(.9rem,3.7vw,1.15rem);font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:440px){
+  header.shell{gap:8px}
+  header .brand{min-width:0;font-size:clamp(.875rem,4.5vw,1.15rem);gap:6px}
+  header .mark{width:30px;height:30px}
+  #pair-open{min-width:44px;min-height:44px;padding:5px}
+  #pair-open .button-icon{width:1.25rem;height:1.25rem}
+  #pair-open span{display:none}
+}
 #pair-code img{display:block;width:min(100%,240px);height:auto;margin:12px auto}
 #pair-share-link{width:100%;padding:8px;margin-top:8px}
 #remote-controller{text-align:center;justify-content:center;padding-inline:max(14px,1.4vw)}
@@ -234,7 +243,7 @@ body.paired-display main{padding-top:8px}
   <symbol id="icon-vibrate" viewBox="0 0 24 24"><path d="M8 4h8v16H8zM5 8l-2 2 2 2-2 2 2 2m14-8 2 2-2 2 2 2-2 2"/></symbol>
   <symbol id="icon-install" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></symbol>
 </svg>
-<header class="shell"><h1 class="brand" style="margin:0"><img class="mark" src="./icon-192.png" width="38" height="38" alt="">Tempo na Tela</h1><button class="btn" id="pair-open" type="button">Conectar controle</button></header>
+<header class="shell"><h1 class="brand" style="margin:0"><img class="mark" src="./icon-192.png" width="38" height="38" alt="">Tempo na Tela</h1><button class="btn action-button" id="pair-open" type="button" aria-label="Conectar controle" title="Conectar controle"><svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.5 6H3v12h8m5-9h5v12h-7V9h2m1.5 9h.01"/></svg><span>Conectar controle</span></button><time id="current-time"></time></header>
 <main class="shell">
 <p id="display-message" role="status" hidden><span id="display-message-window"><span id="display-message-text"></span></span></p>
 <section class="panel" id="panel" aria-labelledby="watch">
@@ -340,6 +349,22 @@ body.paired-display main{padding-top:8px}
 </dialog>
 <script>
 const byId = id => document.getElementById(id);
+const currentTime = byId("current-time");
+let currentTimeTimeout;
+function updateCurrentTime() {
+  clearTimeout(currentTimeTimeout);
+  const now = new Date();
+  const hours = String(now.getHours()).padStart(2, "0");
+  const minutes = String(now.getMinutes()).padStart(2, "0");
+  const time = hours + ":" + minutes;
+  currentTime.textContent = time;
+  currentTime.dateTime = time;
+  currentTimeTimeout = setTimeout(updateCurrentTime, 60000 - now.getTime() % 60000);
+}
+updateCurrentTime();
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) updateCurrentTime();
+});
 const installButton = byId("install-app");
 const installHelp = byId("install-help");
 let installPrompt;
