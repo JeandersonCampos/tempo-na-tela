@@ -372,12 +372,14 @@
 
   function paintRemoteAlert(remaining, counting, finished) {
     const warning = counting && remaining > 0 && remaining <= 10 * 60 * 1000;
-    const finalMinute = warning && remaining <= 60000;
+    const fiveMinutes = warning && remaining <= 5 * 60 * 1000;
+    const finalMinute = fiveMinutes && remaining <= 60000;
     controller.classList.toggle("timer-warning", warning);
+    controller.classList.toggle("timer-five-minutes", fiveMinutes);
     controller.classList.toggle("timer-final-minute", finalMinute);
     controller.classList.toggle("done", finished);
     controller.classList.toggle("expiry-dim", finished && Math.floor(-remaining / 700) % 2 === 1);
-    const message = finished ? "Tempo esgotado!" : finalMinute ? "Último minuto" : warning ? "Últimos 10 minutos" : "";
+    const message = finished ? "Tempo esgotado!" : finalMinute ? "Último minuto" : fiveMinutes ? "Últimos 5 minutos" : warning ? "Últimos 10 minutos" : "";
     if (remoteAlert.textContent !== message) remoteAlert.textContent = message;
   }
 

@@ -137,8 +137,8 @@ nav{margin-bottom:clamp(10px,2vw,26px)}
 :is(#panel,#remote-controller).timer-warning::after{animation:timer-blink 1.4s step-end infinite}
 :is(#panel,#remote-controller).done::after{opacity:var(--expiry-edge-opacity)}
 /* The translucent screen overlay is independent of the panel outline. */
-body:has(:is(#panel,#remote-controller):is(.timer-final-minute,.done))::after{
-  --screen-alert:#ff7569;
+body:has(:is(#panel,#remote-controller):is(.timer-five-minutes,.done))::after{
+  --screen-alert:#e99612;
   content:"";
   position:fixed;
   inset:0;
@@ -150,9 +150,10 @@ body:has(:is(#panel,#remote-controller):is(.timer-final-minute,.done))::after{
     color-mix(in srgb,var(--screen-alert) 12%,transparent) 62%,
     color-mix(in srgb,var(--screen-edge) 50%,transparent) 100%);
 }
-body:has(:is(#panel,#remote-controller).timer-final-minute)::after{
+body:has(:is(#panel,#remote-controller).timer-five-minutes)::after{
   animation:timer-blink 1.4s step-end infinite;
 }
+body:has(:is(#panel,#remote-controller):is(.timer-final-minute,.done))::after{--screen-alert:#ff7569}
 body:has(:is(#panel,#remote-controller).done)::after{opacity:.82}
 body:has(:is(#panel,#remote-controller).done.expiry-dim)::after{opacity:.08}
 :is(#panel,#remote-controller)::after{z-index:2}
@@ -578,6 +579,7 @@ function drawClock(animate = true) {
   const remaining = timer.deadline === null ? timer.remaining : timer.deadline - Date.now();
   const countdownActive = mode === "timer" && timer.phase === "running" && remaining > 0;
   panel.classList.toggle("timer-warning", countdownActive && remaining <= 10 * 60 * 1000);
+  panel.classList.toggle("timer-five-minutes", countdownActive && remaining <= 5 * 60 * 1000);
   panel.classList.toggle("timer-final-minute", countdownActive && remaining <= 60 * 1000);
   const milliseconds = mode === "watch" ? elapsed() : Math.abs(Math.ceil(remaining / 1000)) * 1000;
   panel.classList.toggle("expiry-dim", mode === "timer" && timer.phase === "finished" && Math.floor(-remaining / 700) % 2 === 1);
@@ -784,6 +786,6 @@ keepScreenOn();
 </script>
 <script src="./qrcode.js"></script>
 <script src="./jsqr.js"></script>
-<script src="./remote-control.js?v=28"></script>
+<script src="./remote-control.js?v=29"></script>
 </body>
 </html>
