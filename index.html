@@ -237,6 +237,11 @@ body.paired-display main{padding-top:8px}
 #remote-message-send:not([data-showing]) .message-stop-icon,
 #remote-message-send[data-showing] .message-send-icon{display:none}
 #remote-message-feedback:empty{display:none}
+
+/* Impede o gesto nativo de puxar para atualizar, sem bloquear a rolagem. */
+html, body {
+  overscroll-behavior-y: none;
+}
 </style>
 </head>
 <body>
