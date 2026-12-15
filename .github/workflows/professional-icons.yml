@@ -19,8 +19,24 @@ jobs:
           done
           cp icon-pro-512.png icon-pro-maskable.png
       - run: |
+          git pull --ff-only origin main
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add icon-pro-*.png
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("manifest.webmanifest")
+          m=json.loads(p.read_text())
+          m["icons"]=[{"src":f"./icon-pro-{n}.png","sizes":f"{n}x{n}","type":"image/png","purpose":"any"} for n in (192,512,1024)]+[{"src":"./icon-pro-maskable.png","sizes":"512x512","type":"image/png","purpose":"maskable"},{"src":"./icon-professional.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]
+          p.write_text(json.dumps(m,ensure_ascii=False,indent=2)+"\n")
+          p=Path("index.html")
+          s=p.read_text().replace('rel="apple-touch-icon" href="./icon-192.png"','rel="apple-touch-icon" href="./icon-pro-180.png"')
+          p.write_text(s)
+          p=Path("sw.js")
+          s=p.read_text().replace('"v46"','"v47"').replace('"./icon-professional.svg",','"./icon-professional.svg", "./icon-pro-192.png", "./icon-pro-512.png", "./icon-pro-180.png", "./icon-pro-maskable.png",')
+          p.write_text(s)
+          PY
+          git add icon-pro-*.png manifest.webmanifest index.html sw.js
           git diff --cached --quiet || git commit -m "Generate high resolution app icons"
-          git push
+          git pull --rebase origin main
+          git push origin HEAD:main
