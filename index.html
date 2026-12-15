@@ -387,6 +387,29 @@ const installButton = byId("install-app");
 const installHelp = byId("install-help");
 let installPrompt;
 
+// Fallback for mobile browsers that ignore overscroll-behavior.
+let pullGesture = null;
+document.addEventListener("touchstart", event => {
+  if (event.touches.length !== 1) { pullGesture = null; return; }
+  const touch = event.touches[0];
+  pullGesture = { x: touch.clientX, y: touch.clientY, target: event.target };
+}, { passive: true });
+document.addEventListener("touchmove", event => {
+  if (!pullGesture || event.touches.length !== 1) return;
+  const touch = event.touches[0];
+  const dy = touch.clientY - pullGesture.y;
+  const dx = touch.clientX - pullGesture.x;
+  if (dy <= 0 || dy <= Math.abs(dx)) return;
+  if ((document.scrollingElement?.scrollTop || 0) > 0) return;
+  for (let node = pullGesture.target; node instanceof Element; node = node.parentElement) {
+    if (/auto|scroll|overlay/.test(getComputedStyle(node).overflowY) && node.scrollTop > 0) return;
+  }
+  if (event.cancelable) event.preventDefault();
+}, { passive: false });
+for (const type of ["touchend", "touchcancel"]) {
+  document.addEventListener(type, () => { pullGesture = null; }, { passive: true });
+}
+
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js").catch(error => console.error("Falha ao preparar o uso offline.", error));
   installHelp.hidden = matchMedia("(display-mode: fullscreen), (display-mode: standalone), (display-mode: window-controls-overlay)").matches || navigator.standalone === true;
