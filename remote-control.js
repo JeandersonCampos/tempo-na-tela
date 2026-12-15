@@ -197,6 +197,8 @@
     clearTimeout(scanFrame);
     camera?.getTracks().forEach(track => track.stop());
     camera = undefined;
+    byId("scan-torch").hidden = true;
+    byId("scan-torch").textContent = "Acender lanterna";
     video.srcObject = null;
     video.hidden = true;
     scanner.hidden = true;
@@ -277,6 +279,16 @@
       if (scanAttempt !== attempt) return;
       await video.play();
       if (scanAttempt !== attempt) return;
+      const torch = byId("scan-torch");
+      let torchOn = false;
+      try { torch.hidden = !track?.getCapabilities?.().torch; } catch { torch.hidden = true; }
+      torch.onclick = async () => {
+        try {
+          await track.applyConstraints({ advanced: [{ torch: !torchOn }] });
+          torchOn = !torchOn;
+          torch.textContent = torchOn ? "Apagar lanterna" : "Acender lanterna";
+        } catch { pairStatus.textContent = "Lanterna indisponível neste dispositivo."; }
+      };
       pairStatus.textContent = "Aponte a câmera traseira para o QR code.";
       scanVideo();
     } catch {
