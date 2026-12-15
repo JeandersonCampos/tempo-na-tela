@@ -1,8 +1,8 @@
 const scope = self.registration.scope;
 const cachePrefix = "tempo-na-tela:" + scope + ":";
-const cacheName = cachePrefix + "v46";
+const cacheName = cachePrefix + "v47";
 const home = new URL("./", scope).href;
-const assets = ["./manifest.webmanifest", "./icon-professional.svg", "./icon-192.png", "./icon-512.png", "./remote-control.js?v=32", "./qrcode.js", "./jsqr.js"]
+const assets = ["./manifest.webmanifest", "./icon-professional.svg", "./icon-pro-192.png", "./icon-pro-512.png", "./icon-pro-180.png", "./icon-pro-maskable.png", "./icon-192.png", "./icon-512.png", "./remote-control.js?v=32", "./qrcode.js", "./jsqr.js"]
   .map(path => new URL(path, scope).href);
 
 self.addEventListener("install", event => {
