@@ -264,7 +264,17 @@
       }
       camera = stream;
       video.srcObject = stream;
+      video.style.filter = "brightness(1.3)";
       video.hidden = false;
+      const track = stream.getVideoTracks()[0];
+      try {
+        const caps = track?.getCapabilities?.() || {};
+        const advanced = {};
+        if (caps.exposureMode?.includes("continuous")) advanced.exposureMode = "continuous";
+        if (caps.focusMode?.includes("continuous")) advanced.focusMode = "continuous";
+        if (Object.keys(advanced).length) await track.applyConstraints({ advanced: [advanced] });
+      } catch { /* Camera-specific controls are optional. */ }
+      if (scanAttempt !== attempt) return;
       await video.play();
       if (scanAttempt !== attempt) return;
       pairStatus.textContent = "Aponte a câmera traseira para o QR code.";
