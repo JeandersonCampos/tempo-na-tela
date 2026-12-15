@@ -1,0 +1,26 @@
+name: Generate professional app icons
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - icon-professional.svg
+      - .github/workflows/professional-icons.yml
+permissions:
+  contents: write
+jobs:
+  icons:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y librsvg2-bin
+      - run: |
+          for size in 32 48 180 192 512 1024; do
+            rsvg-convert -w "$size" -h "$size" icon-professional.svg > "icon-pro-$size.png"
+          done
+          cp icon-pro-512.png icon-pro-maskable.png
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add icon-pro-*.png
+          git diff --cached --quiet || git commit -m "Generate high resolution app icons"
+          git push
