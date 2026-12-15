@@ -242,6 +242,36 @@ body.paired-display main{padding-top:8px}
 html, body {
   overscroll-behavior-y: none;
 }
+
+/* Modernização: controles compactos, visor prioritário e temas existentes. */
+header.shell{gap:8px;min-height:54px}
+header .brand{flex:1;min-width:0}
+header .header-action{display:grid;place-items:center;min-width:44px;min-height:44px;padding:8px}
+#pair-open{margin:0;min-width:44px;min-height:44px;padding:8px}
+#pair-open span{display:none}
+#panel{border-radius:20px;box-shadow:none}
+nav{border-radius:14px;max-width:420px;width:100%}
+nav button{flex:1}
+.tile{border:1px solid color-mix(in srgb,var(--digits) 12%,transparent);border-radius:16px;background:linear-gradient(var(--tile) 50%,var(--tile-bottom) 50%)}
+.controls .btn{flex:1;flex-direction:row;min-width:0;min-height:50px;gap:7px}
+.controls .primary{flex:2;min-width:0}
+#status{order:0;margin:0 0 12px;font-weight:600}
+#status:not(:empty)::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:7px;vertical-align:middle}
+#panel.done #status::before{display:none}
+#visor-toggle{align-self:flex-end;margin-top:8px;background:transparent;border:0;color:var(--muted);font-size:.85rem}
+body.local-visor header,body.local-visor #panel nav,body.local-visor #panel .controls,body.local-visor #duration,body.local-visor #laps,body.local-visor #panel:not(.done) #status{display:none}
+body.local-visor #panel{border:0;padding:6px}
+body.paired-display #visor-toggle{display:none}
+#pair-dialog{max-height:90dvh;overflow:auto;overscroll-behavior:contain;padding:20px}
+#pair-dialog .btn{min-height:48px;text-align:left;padding:12px 14px}
+#pair-dialog .pair-choice small{display:block;font-weight:400;color:var(--muted);margin-top:4px}
+#pair-dialog #scan-form label{display:block}
+#pair-dialog #scan-link{display:block;width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text)}
+#scan-video{max-height:52dvh;object-fit:contain}
+#remote-controller{justify-content:flex-start;gap:10px}
+#remote-controller .controls{margin-top:8px}
+#remote-clock{background:var(--tile);color:var(--digits);border-radius:16px;padding:20px 8px}
+@media(max-width:560px){header .brand{font-size:clamp(.85rem,4vw,1.15rem)}header .mark{width:28px;height:28px}.controls .btn{font-size:.8rem}.controls .button-icon{width:1.2rem;height:1.2rem}#panel{padding:10px} }
 </style>
 </head>
 <body>
@@ -261,7 +291,7 @@ html, body {
   <symbol id="icon-vibrate" viewBox="0 0 24 24"><path d="M8 4h8v16H8zM5 8l-2 2 2 2-2 2 2 2m14-8 2 2-2 2 2 2-2 2"/></symbol>
   <symbol id="icon-install" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></symbol>
 </svg>
-<header class="shell"><h1 class="brand" style="margin:0"><img class="mark" src="./icon-192.png" width="38" height="38" alt="">Tempo na Tela</h1><button class="btn action-button" id="pair-open" type="button" aria-label="Conectar controle" title="Conectar controle"><svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.5 6H3v12h8m5-9h5v12h-7V9h2m1.5 9h.01"/></svg><span>Conectar controle</span></button><time id="current-time"></time></header>
+<header class="shell"><h1 class="brand" style="margin:0"><img class="mark" src="./icon-192.png" width="38" height="38" alt="">Tempo na Tela</h1><button class="btn action-button" id="pair-open" type="button" aria-label="Conectar controle" title="Conectar controle"><svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.5 6H3v12h8m5-9h5v12h-7V9h2m1.5 9h.01"/></svg><span>Conectar controle</span></button><time id="current-time"></time><button class="btn action-button header-action" aria-label="Configurações" title="Configurações" id="settings"><svg class="button-icon" aria-hidden="true" focusable="false"><use href="#icon-settings"/></svg></button></header>
 <main class="shell">
 <p id="display-message" role="status" hidden><span id="display-message-window"><span id="display-message-text"></span></span></p>
 <section class="panel" id="panel" aria-labelledby="watch">
@@ -283,8 +313,8 @@ html, body {
 <label>Segundos<input id="seconds" type="number" inputmode="numeric" min="0" max="59" step="1" value="0" required></label>
 </div>
 </form>
-<div class="controls"><button class="btn action-button" id="settings"><svg class="button-icon" aria-hidden="true" focusable="false"><use href="#icon-settings"/></svg><span class="button-label">Configurações</span></button><button class="btn action-button" id="reset" disabled><svg class="button-icon" aria-hidden="true" focusable="false"><use href="#icon-reset"/></svg><span class="button-label">Zerar</span></button><button class="btn primary action-button" id="start"><svg class="button-icon" aria-hidden="true" focusable="false"><use id="start-icon" href="#icon-play"/></svg><span class="button-label" id="start-label">Iniciar</span></button><button class="btn action-button" id="lap" aria-label="Registrar volta" disabled><svg class="button-icon" aria-hidden="true" focusable="false"><use href="#icon-lap"/></svg><span class="button-label">Volta</span></button></div>
-<section class="laps" id="laps" hidden><h2>Voltas</h2><table><thead><tr><th scope="col">Volta</th><th scope="col">Parcial</th><th scope="col">Total</th></tr></thead><tbody id="rows"></tbody></table></section>
+<div class="controls"><button class="btn action-button" id="reset" disabled><svg class="button-icon" aria-hidden="true" focusable="false"><use href="#icon-reset"/></svg><span class="button-label">Zerar</span></button><button class="btn primary action-button" id="start"><svg class="button-icon" aria-hidden="true" focusable="false"><use id="start-icon" href="#icon-play"/></svg><span class="button-label" id="start-label">Iniciar</span></button><button class="btn action-button" id="lap" aria-label="Registrar volta" disabled><svg class="button-icon" aria-hidden="true" focusable="false"><use href="#icon-lap"/></svg><span class="button-label">Volta</span></button></div>
+<button class="btn" id="visor-toggle" type="button" aria-pressed="false">⛶ Modo visor</button><section class="laps" id="laps" hidden><h2>Voltas</h2><table><thead><tr><th scope="col">Volta</th><th scope="col">Parcial</th><th scope="col">Total</th></tr></thead><tbody id="rows"></tbody></table></section>
 </section>
 <section class="panel" id="remote-controller" aria-labelledby="remote-title" hidden>
   <h2 id="remote-title">Controle remoto</h2>
@@ -323,10 +353,10 @@ html, body {
   <h2 id="pair-title">Conectar controle</h2>
   <p id="pair-status" role="status">Crie uma sessão e escaneie o QR code no celular. Quem tiver o link poderá controlar o visor.</p>
   <div id="pair-code"></div>
-  <button class="btn" id="pair-scan" type="button">Escanear código</button>
+  <button class="btn pair-choice" id="pair-scan" type="button">Escanear QR Code<small>Controlar outro dispositivo</small></button>
   <section id="scanner" hidden>
     <video id="scan-video" autoplay muted playsinline aria-label="Leitor de QR code ao vivo" hidden></video>
-    <button class="btn" id="scan-photo" type="button">Tirar foto do QR code</button>
+    <button class="btn" id="scan-torch" type="button" hidden>Acender lanterna</button><button class="btn" id="scan-photo" type="button">Tirar foto do QR code</button>
     <input id="scan-file" type="file" accept="image/*" capture="environment" hidden>
     <form id="scan-form"><label>Link de controle <input id="scan-link" type="url" required></label>
       <button class="btn" type="submit">Conectar pelo link</button>
@@ -334,7 +364,7 @@ html, body {
   </section>
   <button class="btn" id="pair-share" type="button" hidden>Compartilhar link de controle</button>
   <input id="pair-share-link" type="text" readonly aria-label="Link de controle para copiar" hidden>
-  <button class="btn" id="pair-create" type="button">Gerar QR code</button>
+  <button class="btn pair-choice" id="pair-create" type="button">Gerar QR Code<small>Usar esta tela como visor</small></button>
   <button class="btn" id="pair-end" type="button" hidden>Encerrar sessão</button>
   <form method="dialog"><button class="btn">Fechar</button></form>
 </dialog>
@@ -564,6 +594,11 @@ centiseconds.onchange = () => {
 };
 vibration.onchange = () => savePreference("vibration", vibration.checked);
 byId("settings").onclick = () => byId("dialog").showModal();
+byId("visor-toggle").onclick = () => {
+  const active = document.body.classList.toggle("local-visor");
+  byId("visor-toggle").setAttribute("aria-pressed", String(active));
+  byId("visor-toggle").textContent = active ? "Sair do visor" : "⛶ Modo visor";
+};
 
 const pad = value => String(value).padStart(2, "0");
 function parts(milliseconds) {
@@ -687,6 +722,7 @@ byId("test-alert").onclick = async () => {
 function checkExpiration() {
   if (timer.phase !== "running" || Date.now() < timer.deadline) return;
   timer.phase = "finished";
+  persistClock();
   clearTimeout(expiration);
   if (mode === "timer") render();
   notify();
@@ -707,6 +743,7 @@ function animate() {
 }
 function refresh() {
   render();
+  persistClock();
   if (!frame) frame = requestAnimationFrame(animate);
 }
 function selectMode(next) {
@@ -762,6 +799,7 @@ form.oninput = () => {
   timer.phase = "ready";
   timer.message = "";
   render();
+  persistClock();
 };
 for (const button of form.querySelectorAll("[data-minutes]")) {
   button.onclick = () => {
@@ -801,6 +839,7 @@ lap.onclick = () => {
   row.insertCell();
   updateLapTimes(row, watch.laps.length - 1);
   byId("laps").hidden = false;
+  persistClock();
 };
 document.addEventListener("visibilitychange", () => {
   checkExpiration();
@@ -809,11 +848,40 @@ document.addEventListener("visibilitychange", () => {
 });
 window.addEventListener("pageshow", keepScreenOn);
 document.addEventListener("click", keepScreenOn);
-selectMode("watch");
+function persistClock() {
+  try {
+    sessionStorage.setItem("tempo.clock.v1", JSON.stringify({
+      mode, watch: { elapsed: elapsed(), running: watch.since !== null, laps: watch.laps },
+      timer, fields: fields.map(field => field.value), savedAt: Date.now()
+    }));
+  } catch {}
+}
+function restoreClock() {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem("tempo.clock.v1") || "null");
+    if (!saved || !saved.watch || !saved.timer || !Array.isArray(saved.fields)) return "watch";
+    const delta = Math.max(0, Date.now() - saved.savedAt);
+    watch.elapsed = saved.watch.elapsed + (saved.watch.running ? delta : 0);
+    watch.since = saved.watch.running ? performance.now() : null;
+    watch.laps = saved.watch.laps;
+    Object.assign(timer, saved.timer);
+    fields.forEach((field, index) => field.value = saved.fields[index]);
+    watch.laps.forEach((_, index) => {
+      const row = rows.insertRow(0);
+      row.insertCell().textContent = index + 1;
+      row.insertCell(); row.insertCell(); updateLapTimes(row, index);
+    });
+    if (timer.phase === "running" && timer.deadline <= Date.now()) timer.phase = "finished";
+    scheduleExpiration();
+    return saved.mode === "timer" ? "timer" : "watch";
+  } catch { return "watch"; }
+}
+window.addEventListener("pagehide", persistClock);
+selectMode(restoreClock());
 keepScreenOn();
 </script>
 <script src="./qrcode.js"></script>
 <script src="./jsqr.js"></script>
-<script src="./remote-control.js?v=31"></script>
+<script src="./remote-control.js?v=32"></script>
 </body>
 </html>
