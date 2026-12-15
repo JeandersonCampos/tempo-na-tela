@@ -264,7 +264,7 @@
       }
       camera = stream;
       video.srcObject = stream;
-      video.style.filter = "brightness(1.3)";
+      video.style.filter = "brightness(1.55) contrast(0.82)";
       video.hidden = false;
       const track = stream.getVideoTracks()[0];
       try {
